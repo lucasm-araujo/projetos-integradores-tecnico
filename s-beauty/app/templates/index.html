@@ -1,0 +1,131 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>S-Beauty</title>
+    <link rel="stylesheet" href="{% static 'css/styles.css' %}">
+    <style>
+        /* Estilos para o layout do cabeçalho */
+        header {
+            display: flex;
+            justify-content: space-between; /* Espaço entre logo e botões */
+            align-items: center; /* Alinha os itens verticalmente */
+            padding: 10px;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+        }
+
+        .logo img {
+            height: 50px; /* Ajuste o tamanho da logo conforme necessário */
+            margin-right: 10px; /* Espaço entre a logo e o título */
+        }
+
+        /* Estilo para os botões da barra de navegação */
+        nav .button {
+            text-decoration: none;
+            padding: 10px;
+            border-radius: 5px; /* Bordas arredondadas */
+            font-weight: normal; /* Não colocar em negrito */
+            color: white; /* Cor do texto branca */
+            background-color: transparent; /* Sem cor de fundo */
+            border: 1px solid #000; /* Borda preta */
+        }
+
+        /* Estilo para os botões de logout */
+        .logout-form button {
+            padding: 10px;
+            background-color: transparent; /* Sem fundo */
+            border: 1px solid #000; /* Borda preta */
+            color: white; /* Cor do texto branca */
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        /* Estilo para os demais botões */
+        .button {
+            text-decoration: none;
+            padding: 10px;
+            border-radius: 5px;
+            font-weight: normal;
+            color: black; /* Cor do texto preta nos outros botões */
+            background-color: transparent; /* Sem cor de fundo */
+            border: 1px solid #000; /* Borda preta */
+        }
+
+        nav {
+            display: flex;
+            gap: 10px; /* Espaço entre os itens */
+            align-items: center; /* Alinha verticalmente os itens */
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="logo">
+            <img src="{% static 'images/logo.png' %}" alt="Logo S-Beauty">
+            <h1>S-Beauty</h1>
+        </div>
+        {% if user.is_authenticated %}
+        <nav>
+            <a href="{% url 'index' %}" class="button">Home</a>
+            <a href="#contato" class="button">Contato</a> <!-- Link para Contato -->
+            <!-- Formulário de logout ao lado de Home e Contato -->
+            <form method="post" action="{% url 'logout' %}" class="logout-form">
+                {% csrf_token %}
+                <button type="submit" class="logout-button">Logout</button>
+            </form>
+        </nav>
+        {% else %}
+        <nav>
+            <a href="{% url 'login' %}" class="button">Login</a>
+            <a href="{% url 'register' %}" class="button">Cadastro</a>
+        </nav>
+        {% endif %}
+    </header>
+    
+    <main>
+        <section class="welcome-section">
+            <h2>Seja Bem-vindo(a), 
+                {% if user.is_authenticated %}
+                    {{ user.username }}
+                {% endif %}
+            </h2>
+
+            {% if user.is_authenticated %}
+            <p>Escolha o que deseja fazer:</p>
+            <div class="options">
+                <div class="option">
+                    <p>Responda o questionário e ache os melhores produtos para você!</p>
+                    <a href="{% url 'quiz' %}" class="button">Responder Quiz</a>
+                </div>
+                <div class="option">
+                    <p>Compartilhe sobre suas compras em nosso fórum</p>
+                    <a href="{% url 'lista_duvidas' %}" class="button">Fórum de Dúvidas</a> <!-- Link para o fórum -->
+                </div>
+                <div class="option">
+                    <p>Visitar meu perfil</p>
+                    <a href="{% url 'perfil' %}" class="button">Ir para o Perfil</a> <!-- Link para o perfil -->
+                </div>
+            </div>
+            {% else %}
+            <p>Faça login ou se cadastre para conhecer nosso site</p>
+            <h3>Somos revendedores de:</h3>
+            <div class="brands">
+                <img src="{% static 'images/natura.png' %}" alt="Natura">
+                <img src="{% static 'images/oboticario.png' %}" alt="O Boticário">
+                <img src="{% static 'images/avon.png' %}" alt="Avon">
+            </div>
+            {% endif %}
+        </section>
+    </main>
+
+    <footer>
+        <p>“A beleza começa no momento em que você decide ser você mesma.”</p>
+    </footer>
+</body>
+</html>

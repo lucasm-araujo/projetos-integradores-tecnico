@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quiz Interativo - S-Beauty</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f3f4f6;
+            color: #333;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+        .quiz-container {
+            background-color: #fff;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+            max-width: 600px;
+            width: 100%;
+            text-align: center;
+        }
+        .quiz-container h1 {
+            color: #2c3e50;
+        }
+        .quiz-container button {
+            padding: 10px 20px;
+            font-size: 16px;
+            color: white;
+            background-color: #27ae60;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+        .quiz-container button:hover {
+            background-color: #219150;
+        }
+        .quiz-container .question {
+            margin-bottom: 20px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="quiz-container">
+    <h1>Encontre o Melhor Produto para Você!</h1>
+    <form method="post" action="{% url 'quiz_result' %}">
+        {% csrf_token %}
+        <div class="question" id="question1">
+            <p>Qual das marcas você prefere?</p>
+            <input type="radio" name="marca" value="Natura"> Natura<br>
+            <input type="radio" name="marca" value="Avon"> Avon<br>
+            <input type="radio" name="marca" value="Boticario"> Boticário<br>
+        </div>
+        <div class="question" id="question2">
+            <p>Para qual público você está comprando?</p>
+            <input type="radio" name="publico" value="Feminino"> Feminino<br>
+            <input type="radio" name="publico" value="Masculino"> Masculino<br>
+            <input type="radio" name="publico" value="Infantil"> Infantil<br>
+            <input type="radio" name="publico" value="Unissex"> Unissex<br>
+        </div>
+        <div class="question" id="question3">
+            <p>Qual tipo de produto você está procurando?</p>
+            <input type="radio" name="produto" value="Perfume"> Perfume<br>
+            <input type="radio" name="produto" value="Presente"> Presente (Kit)<br>
+            <input type="radio" name="produto" value="Corpo_e_Banho"> Corpo e Banho<br>
+        </div>
+        <button type="submit">Enviar</button>
+    </form>
+</div>
+
+</body>
+</html>

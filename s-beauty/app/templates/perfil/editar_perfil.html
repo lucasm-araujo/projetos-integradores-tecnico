@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>S-Beauty - Editar Perfil</title>
+</head>
+
+<body>
+
+<header>
+    <h1>S-Beauty</h1>
+    <nav>
+        <a href="/">Home</a>
+        <a href="https://forms.gle/5Pn6L3nQazyjgrNJ7">Contato</a>
+        <a href="#sobre">Sobre</a>
+    </nav>
+</header>
+
+<section class="content-section">
+    <h2>Editar Perfil</h2>
+    <form method="post" onsubmit="return validarFormulario()">
+        {% csrf_token %}
+        
+        <div>
+            <label for="username">Nome de Usuário:</label>
+            <input type="text" id="username" name="username" value="{{ user.username }}" required>
+        </div>
+        
+        <div>
+            <label for="email">Email:</label>
+            <input type="email" id="email" name="email" value="{{ user.email }}" required>
+        </div>
+        
+        <div>
+            <label for="nome">Nome:</label>
+            <input type="text" id="nome" name="nome" value="{{ usuario.nome }}" required>
+        </div>
+        
+        <div>
+            <label for="datanasc">Data de Nascimento:</label>
+            <input type="date" id="datanasc" name="datanasc" value="{{ usuario.datanasc }}" required>
+        </div>
+        
+        <div>
+            <label for="cpf">CPF:</label>
+            <input type="text" id="cpf" name="cpf" value="{{ usuario.cpf }}" required>
+        </div>
+
+        <button type="submit" class="btn btn-primary">Salvar</button>
+    </form>
+    <a href="{% url 'perfil' %}" class="voltar">Voltar</a>
+
+</section>
+
+<footer>
+    <p>&copy; 2024 S-Beauty. Todos os direitos reservados.</p>
+</footer>
+
+<script>
+    function validarFormulario() {
+        const nome = document.getElementById("nome").value.trim();
+        const cpf = document.getElementById("cpf").value.trim();
+        const datanasc = document.getElementById("datanasc").value;
+        const endereco = document.getElementById("endereco").value.trim();
+        const cidade = document.getElementById("cidade").value.trim();
+        const email = document.getElementById("email").value.trim();
+        
+        if (!nome || !cpf || !datanasc || !endereco || !cidade || !email) {
+            alert("Por favor, preencha todos os campos.");
+            return false; 
+        }
+        
+        return true;  
+    }
+</script>
+
+</body>
+</html>

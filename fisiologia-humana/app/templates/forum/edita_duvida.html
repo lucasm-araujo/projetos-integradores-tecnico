@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Editar Dúvida </title>
+    {% load static %}  
+    <link rel="stylesheet" href="{% static 'css/estilo.css' %}">
+    <style>
+                        section {
+            padding: 20px;
+            margin: 20px auto;
+            width: 600px;
+            max-width: 800px;
+            background: #fff;
+            border-radius: 10px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+        .title {
+            color: #1c2064;
+            text-align: center;          
+        }
+        form {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto;
+            gap: 15px; 
+            width: 100%;
+        }
+        input, textarea, select {
+            width: 100%;
+            padding: 12px 15px;
+            border-radius: 5px;
+            border: 1px solid #ccc;
+            font-size: 16px;
+            margin-top: 10px;
+            margin-bottom: 10px;
+            box-sizing: border-box;
+        }
+
+        input:focus, textarea:focus, select:focus {
+            border-color: #1b4965;
+            outline: none;
+        }
+
+        button {
+            background-color: #1b4965;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            padding: 10px 20px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+        button:hover {
+            background-color: #123456;
+        }
+        ul {
+            list-style-type: none;
+            padding: 0;
+            margin: 10px 0;
+        }
+        ul li {
+            margin: 5px 0;
+            color: #1c2064;
+        }
+        .cancelar{
+            color:#1c2064;
+        }
+        .cancelar:hover{
+            text-decoration: underline;
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <nav>
+            <a href="/" class="logo">Fisiologia Humana</a>
+            {% if user.is_authenticated %}
+                <ul>
+                    <li><a href="/">Home</a></li>
+                    <li><a href="https://forms.gle/ijErrUVFgyykACWy9">Contato</a></li>
+                    <li><a href="/perfil">Meu Perfil</a></li>
+                </ul>
+            <div class="auth-buttons">
+                <form method="post" action="{% url 'logout' %}" class="logout-form">
+                    {% csrf_token %}
+                    <button type="submit" class="auth-button logout-button">Logout</button>
+                </form>
+            </div>
+            {% else %}
+                <ul>
+                    <li><a href="/">Home</a></li>
+                    <li><a href="https://forms.gle/ijErrUVFgyykACWy9">Contato</a></li>
+                    <li><a href="{% url 'login' %}" class="auth-button">Login</a></li>
+                </ul>           
+            {% endif %}
+        </nav>
+    </header>
+
+    <section>
+        <div class="title">
+    <h2>Editar Dúvida</h2>
+    <form method="post">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit">Salvar Alterações</button>
+        <div class="cancelar">
+            <a href="{% url 'detalhes_duvida' duvida.id %}">Cancelar</a></div>
+    </form>
+</section>
+
+<footer >
+    <p>&copy; 2024 Fisiologia Humana. Todos os direitos reservados.</p>
+</footer>
+
+</body>
+
+</html>

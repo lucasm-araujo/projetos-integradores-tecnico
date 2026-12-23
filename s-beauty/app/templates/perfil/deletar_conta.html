@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>S-Beauty - Deletar Conta</title>
+</head>
+
+<body>
+
+<header>
+    <h1>S-Beauty</h1>
+    <nav>
+        <a href="/">Home</a>
+        <a href="https://forms.gle/5Pn6L3nQazyjgrNJ7">Contato</a>
+        <a href="#sobre">Sobre</a>
+    </nav>
+</header>
+
+<section>
+    <h2>Deletar Conta</h2>
+    <p>Tem certeza de que deseja deletar sua conta?</p>
+    <form method="POST">
+        {% csrf_token %}
+        <button type="submit">Sim, deletar minha conta</button>
+    </form>
+    <p><a href="{% url 'perfil_usuario' %}">Voltar</a></p>
+</section>
+
+<footer>
+    <p>&copy; 2024 S-Beauty. Todos os direitos reservados.</p>
+</footer>
+
+</body>
+</html>

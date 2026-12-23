@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nova Dúvida - S-Beauty</title>
+</head>
+<body>
+
+<header>
+    <h1>S-Beauty</h1>
+    <nav>
+        <a href="/">Home</a>
+        <a href="https://forms.gle/5Pn6L3nQazyjgrNJ7">Contato</a>
+    </nav>
+</header>
+
+<section>
+    <h1>Nova Dúvida</h1>
+    <form method="post" enctype="multipart/form-data">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit">Enviar</button>
+    </form>
+
+    {% if messages %}
+    <ul>
+        {% for message in messages %}
+            <li>{{ message }}</li>
+        {% endfor %}
+    </ul>
+    {% endif %}
+</section>
+
+<footer>
+    <p>&copy; 2024S-Beauty. Todos os direitos reservados.</p>
+</footer>
+
+</body>
+</html>
